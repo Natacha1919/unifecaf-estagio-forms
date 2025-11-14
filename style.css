@@ -1,0 +1,265 @@
+:root {
+    --unifecaf-blue: #031d39; /* Azul primário, profissional e acadêmico */
+    --unifecaf-light-blue: #031f3d;
+    --unifecaf-accent: #ffc107; /* Amarelo de destaque para botões/foco */
+    --color-text: #333;
+    --color-bg: #f4f6f9; /* Fundo levemente mais claro */
+    --color-border: #e0e6ed;
+    --color-success: #28a745;
+    --color-error: #dc3545;
+    --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.08); /* Sombra moderna */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.6;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    padding: 10px;
+}
+
+header {
+    text-align: center;
+    padding: 25px 10px;
+    background-color: var(--unifecaf-blue);
+    color: white;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    box-shadow: var(--shadow-soft);
+}
+
+header h1 {
+    font-weight: 700;
+    margin-bottom: 5px;
+    font-size: 2rem;
+}
+
+header h2 {
+    font-size: 1.3rem;
+    font-weight: 300;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    padding-top: 10px;
+    margin-top: 10px;
+}
+
+main {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.section-card {
+    background: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    border: 1px solid var(--color-border);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: box-shadow 0.3s;
+}
+
+.section-card:hover {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.section-card legend {
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--unifecaf-blue);
+    padding: 0 10px;
+    margin-bottom: 10px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+    color: var(--color-text);
+}
+
+input[type="text"],
+input[type="date"],
+input[type="time"],
+select,
+textarea {
+    width: 100%;
+    padding: 12px 10px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background-color: #fff;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--unifecaf-light-blue);
+    box-shadow: 0 0 0 3px rgba(0, 86, 179, 0.2);
+    outline: none;
+}
+
+/* Tabela de Frequência */
+.table-responsive {
+    overflow-x: auto; /* Mantém o scroll horizontal para telas muito pequenas */
+    margin-top: 15px;
+}
+
+#attendance-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 15px;
+    min-width: 700px; /* Aumenta a largura mínima para acomodar 5 colunas */
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+#attendance-table th,
+#attendance-table td {
+    border: 1px solid var(--color-border);
+    padding: 0;
+    text-align: center;
+    white-space: nowrap; /* Evita que o texto quebre, causando estouro */
+}
+
+#attendance-table th {
+    background-color: var(--unifecaf-light-blue);
+    color: white;
+    font-weight: 400;
+    font-size: 0.9rem;
+    padding: 8px; /* Adiciona padding para o texto do cabeçalho */
+    white-space: normal; /* Permite que o texto do cabeçalho quebre se necessário */
+}
+
+/* Larguras ajustadas para as colunas da tabela */
+#attendance-table th:nth-child(1) { width: 20%; } /* Data */
+#attendance-table th:nth-child(2) { width: 15%; } /* Entrada */
+#attendance-table th:nth-child(3) { width: 15%; } /* Saída */
+#attendance-table th:nth-child(4) { width: 40%; } /* Assinatura */
+#attendance-table th:nth-child(5) { width: 10%; } /* Ação */
+
+
+#attendance-table td input {
+    border: none;
+    padding: 10px 5px; /* Ajuste o padding horizontal */
+    text-align: center;
+    border-radius: 0;
+    background-color: #fcfcfc;
+    width: 100%; /* O input ocupa toda a célula */
+    height: 100%;
+    box-sizing: border-box;
+}
+
+#attendance-table tr:nth-child(even) td input {
+    background-color: #f7f7f7;
+}
+
+/* Alinhamento dos inputs de Hora e Data */
+#attendance-table td input[type="date"],
+#attendance-table td input[type="time"] {
+    text-align: center;
+}
+
+/* Botões */
+button[type="submit"],
+.secondary-btn {
+    display: block;
+    width: 100%;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: all 0.2s ease;
+}
+
+button[type="submit"] {
+    background-color: var(--unifecaf-blue);
+    color: white;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+button[type="submit"]:hover:not(:disabled) {
+    background-color: var(--unifecaf-light-blue);
+    transform: translateY(-1px);
+}
+
+/* Botão de Adicionar Linha (Secundário) */
+.secondary-btn {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    background-color: var(--unifecaf-accent);
+    color: var(--color-text);
+    font-weight: 700;
+    float: right;
+    border-radius: 50%;
+    line-height: 40px; /* Centraliza o '+' */
+    text-align: center;
+    font-size: 1.5rem;
+    margin-top: 10px;
+    transform: translateY(-5px);
+}
+
+.secondary-btn:hover {
+    background-color: #e0a800;
+}
+
+/* Botão de Excluir */
+.delete-btn {
+    background: none;
+    border: none;
+    color: var(--color-error);
+    cursor: pointer;
+    font-size: 1.5rem; /* Aumenta o tamanho para fácil clique */
+    padding: 10px;
+    transition: color 0.2s;
+    line-height: 1;
+}
+.delete-btn:hover {
+    color: #a00;
+}
+
+
+
+#attendance-table td:last-child {
+    /* Garante que o botão de ação fique centralizado na célula */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%; /* Preenche a altura da célula */
+}
+
+/* Responsividade - Mobile-First */
+@media (min-width: 600px) {
+    /* (Manter a lógica de duas colunas) */
+    fieldset > .form-group:nth-child(odd) {
+        float: left;
+        width: 48%;
+        margin-right: 4%;
+    }
+    fieldset > .form-group:nth-child(even) {
+        float: right;
+        width: 48%;
+        margin-right: 0;
+    }
+    fieldset:after {
+        content: "";
+        display: table;
+        clear: both;
+    }
+    .secondary-btn {
+        margin-top: -10px; /* Ajusta a posição vertical */
+    }
+}

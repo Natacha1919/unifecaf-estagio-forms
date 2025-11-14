@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frequência de Estágio - UniFECAF</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+    <div class="logo-container">
+        <img src="unifecaf_logo.png" alt="Logo UniFECAF" class="unifecaf-logo">
+    </div>
+    <h2>FORMULÁRIO INDIVIDUAL DE FREQUÊNCIA DO ESTAGIÁRIO</h2>
+</header>
+
+    <main>
+        <form id="attendanceForm">
+            <fieldset class="section-card">
+                <legend>Dados do Estagiário</legend>
+                <div class="form-group">
+                    <label for="aluno">Aluno (Nome Completo):</label>
+                    <input type="text" id="aluno" name="aluno" required aria-required="true" placeholder="Ex: Maria da Silva">
+                </div>
+                <div class="form-group">
+                    <label for="ra">Registro Acadêmico (RA):</label>
+                    <input type="text" id="ra" name="ra" required pattern="\d{4,10}" title="O RA deve conter apenas números (4 a 10 dígitos)." placeholder="Ex: 12345678">
+                </div>
+                <div class="form-group">
+                    <label for="periodo">Período/Semestre:</label>
+                    <select id="periodo" name="periodo" required aria-required="true">
+                        <option value="">Selecione o Período</option>
+                        <option value="1">1º Semestre</option>
+                        <option value="2">2º Semestre</option>
+                        <option value="3">3º Semestre</option>
+                        <option value="4">4º Semestre</option>
+                        <option value="5">5º Semestre</option>
+                        <option value="6">6º Semestre</option>
+                        <option value="7">7º Semestre</option>
+                        <option value="8">8º Semestre</option>
+                    </select>
+                </div>
+            </fieldset>
+
+            <fieldset class="section-card">
+                <legend>Unidade de Estágio e Preceptor</legend>
+                <div class="form-group">
+                    <label for="unidadeEstagio">Unidade de Estágio:</label>
+                    <input type="text" id="unidadeEstagio" name="unidadeEstagio" required aria-required="true" placeholder="Ex: Hospital Municipal ABC">
+                </div>
+                <div class="form-group">
+                    <label for="preceptor">Preceptor (Nome Completo):</label>
+                    <input type="text" id="preceptor" name="preceptor" required aria-required="true" placeholder="Ex: Dr. João Ferreira">
+                </div>
+            </fieldset>
+
+            <fieldset class="section-card">
+                <legend>Controle de Frequência</legend>
+               <div id="attendance-table-container" class="table-responsive">
+    <table id="attendance-table">
+        <thead>
+            <tr>
+                <th scope="col">Data</th>
+                <th scope="col">Horário de Entrada</th>
+                <th scope="col">Horário de Saída</th>
+                <th scope="col">Assinatura do Aluno (Digital)</th>
+                <th scope="col" class="action-col">Ação</th> </tr>
+        </thead>
+        <tbody>
+            </tbody>
+    </table>
+    <button type="button" id="addRowBtn" class="secondary-btn" aria-label="Adicionar Linha de Frequência">+</button>
+</div>
+                </fieldset>
+
+            <fieldset class="section-card">
+                <legend>Anotações Importantes (Faltas/Atrasos)</legend>
+                <div class="form-group">
+                    <label for="dataAnotacao">Data da Anotação:</label>
+                    <input type="date" id="dataAnotacao" name="dataAnotacao" aria-describedby="anotacaoHelp">
+                </div>
+
+                <div class="form-group">
+                    <label>Tipo de Ocorrência:</label>
+                    <div class="radio-group">
+                        <input type="radio" id="falta" name="ocorrenciaTipo" value="Falta" aria-labelledby="faltaLabel">
+                        <label id="faltaLabel" for="falta">Falta</label>
+
+                        <input type="radio" id="atraso" name="ocorrenciaTipo" value="Atraso" aria-labelledby="atrasoLabel">
+                        <label id="atrasoLabel" for="atraso">Atraso</label>
+                        <input type="radio" id="outros" name="ocorrenciaTipo" value="Outros" aria-labelledby="outrosLabel" checked>
+                        <label id="outrosLabel" for="outros">Nenhuma / Outros</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="anotacoesGerais">Detalhes da Anotação (Opcional):</label>
+                    <textarea id="anotacoesGerais" name="anotacoesGerais" rows="3" placeholder="Descreva a falta, atraso ou outras observações."></textarea>
+                </div>
+            </fieldset>
+
+            <div id="form-status" role="alert" aria-live="polite" class="hidden"></div>
+            <button type="submit" id="submitBtn">Enviar Formulário de Frequência</button>
+        </form>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 UniFECAF - Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
