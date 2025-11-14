@@ -263,3 +263,21 @@ button[type="submit"]:hover:not(:disabled) {
         margin-top: -10px; /* Ajusta a posição vertical */
     }
 }
+
+footer {
+    /* Define o alinhamento de texto para o centro */
+    text-align: center; 
+    
+    padding: 20px 10px;
+    font-size: 0.9rem;
+    color: #6c757d; /* Cor suave para contraste no fundo */
+    border-top: 1px solid var(--color-border);
+    margin-top: 25px; /* Espaçamento da parte inferior do formulário */
+}
+
+/* Garante que o texto 'p' dentro do footer também use o alinhamento */
+footer p {
+    margin: 0;
+    padding: 0;
+    line-height: 1.5;
+}
