@@ -202,7 +202,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 body: new URLSearchParams(dataToSend), 
             });
 
-            showStatus('Formulário enviado com sucesso! Aguarde a confirmação por e-mail (se configurada).', 'success');
+            showStatus('Formulário enviado com sucesso!.', 'success');
             form.reset();
             // Reseta a tabela
             tableBody.innerHTML = '';
